@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "broke_goodrock": {
+      "conditions": {},
+      "trigger": "goodrock:broke_goodrock"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "goodrock:goodrock_pickaxe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "broke_goodrock"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "goodrock:goodrock_pickaxe"
+    ]
+  }
+}

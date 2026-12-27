@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "broke_goodrock": {
+      "conditions": {},
+      "trigger": "goodrock:broke_goodrock"
+    },
+    "has_the_recipe_helmet": {
+      "conditions": {
+        "recipe": "goodrock:goodrock_helmet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_the_recipe_chestplate": {
+      "conditions": {
+        "recipe": "goodrock:goodrock_chestplate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_the_recipe_leggings": {
+      "conditions": {
+        "recipe": "goodrock:goodrock_leggings"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_the_recipe_boots": {
+      "conditions": {
+        "recipe": "goodrock:goodrock_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe_helmet",
+      "has_the_recipe_chestplate",
+      "has_the_recipe_leggings",
+      "has_the_recipe_boots",
+      "broke_goodrock"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "goodrock:goodrock_helmet",
+      "goodrock:goodrock_chestplate",
+      "goodrock:goodrock_leggings",
+      "goodrock:goodrock_boots"
+    ]
+  }
+}

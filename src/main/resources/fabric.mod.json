@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "goodrock",
+  "version": "${version}",
+  "name": "GoodRock",
+  "description": "Adds Goodrock, a disguised stone-speed bedrock lookalike and a 1-durability instant pickaxe.",
+  "authors": [
+    "GoodRock"
+  ],
+  "license": "MIT",
+  "icon": "assets/goodrock/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.goodrock.GoodrockMod"
+    ],
+    "client": [
+      "com.goodrock.GoodrockClient"
+    ],
+    "jade": [
+      "com.goodrock.compat.jade.GoodrockJadePlugin"
+    ]
+  },
+  "mixins": [
+    "goodrock.mixins.json",
+    {
+      "config": "goodrock.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "goodrock.wthit.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "goodrock.jade.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": "${loader_version_range}",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=${java_version}",
+    "fabric-api": "${fabric_api_version_range}"
+  },
+  "suggests": {
+    "jade": "*",
+    "wthit": "*"
+  }
+}

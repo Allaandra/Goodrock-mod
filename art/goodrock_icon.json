@@ -1,0 +1,37 @@
+{
+  "width": 16,
+  "height": 16,
+  "palette": {
+    ".": "#1a1a1a",
+    "B": "#262626",
+    "S": "#383838",
+    "G": "#4d4d4d",
+    "O": "#0e0e0e",
+    "K": "#2c2c2c",
+    "D": "#444444",
+    "M": "#646464",
+    "L": "#8a8a8a",
+    "W": "#b4b4b4",
+    "T": "#493215",
+    "h": "#6b4a1f",
+    "H": "#8f652e"
+  },
+  "grid": [
+    ".BSG.BSBGBSBG.BS",
+    "S.B.G.OOOOOO.B.G",
+    "B.S.BODMLDWMO.S.",
+    "G..BOMKDWLDWMO.B",
+    ".B.G.OOOOOOMKLO.",
+    "B.S.B..G.ThODMO.",
+    ".G.B.S..ThTODKO.",
+    "S.B.G..THT.OMWO.",
+    "B..S..ThT.BOLKO.",
+    ".B.G.THT.S.ODMO.",
+    "G.B.ThT.B.GOMO..",
+    ".S.THT.G.B.SO.G.",
+    "B.ThT.B.S.G.B..S",
+    ".THT.G.B.G.B.S.B",
+    "BTT.B.S.B.S.G.B.",
+    ".GSB.B.G.B.BGSB."
+  ]
+}

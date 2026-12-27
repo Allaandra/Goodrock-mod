@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.goodrock.compat.wthit.mixin",
+  "plugin": "com.goodrock.compat.wthit.WthitMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "WthitBreakProgressMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

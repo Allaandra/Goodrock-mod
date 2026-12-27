@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+releases/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Fabric / Minecraft run directory
+run/
+*.log
+hs_err_pid*.log
+replay_*.log
+
+# OS
+.DS_Store
+Thumbs.db

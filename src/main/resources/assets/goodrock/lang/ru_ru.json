@@ -1,0 +1,10 @@
+{
+  "block.goodrock.goodrock": "Гудрок",
+  "item.goodrock.goodrock_pickaxe": "Гудроковая кирка",
+  "item.goodrock.goodrock_helmet": "Гудроковый шлем",
+  "item.goodrock.goodrock_chestplate": "Гудроковый нагрудник",
+  "item.goodrock.goodrock_leggings": "Гудроковые поножи",
+  "item.goodrock.goodrock_boots": "Гудроковые ботинки",
+  "advancement.goodrock.oops_im_good.title": "Упс, я хороший",
+  "advancement.goodrock.oops_im_good.description": "Сломайте гудрок и выпадите из мира"
+}

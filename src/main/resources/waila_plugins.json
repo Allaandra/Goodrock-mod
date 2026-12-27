@@ -1,0 +1,8 @@
+{
+  "goodrock:plugin": {
+    "entrypoints": {
+      "client": "com.goodrock.compat.wthit.GoodrockWthitPlugin"
+    },
+    "side": "client"
+  }
+}

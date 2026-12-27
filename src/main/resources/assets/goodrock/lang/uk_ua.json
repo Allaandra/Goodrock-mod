@@ -1,0 +1,10 @@
+{
+  "block.goodrock.goodrock": "Добра порода",
+  "item.goodrock.goodrock_pickaxe": "Доброкове кайло",
+  "item.goodrock.goodrock_helmet": "Доброковий шолом",
+  "item.goodrock.goodrock_chestplate": "Доброковий нагрудник",
+  "item.goodrock.goodrock_leggings": "Доброкові наголінники",
+  "item.goodrock.goodrock_boots": "Доброкові чоботи",
+  "advancement.goodrock.oops_im_good.title": "Упс, вийшло не дуже добре",
+  "advancement.goodrock.oops_im_good.description": "Зламайте добру породу і випадіть зі світу"
+}

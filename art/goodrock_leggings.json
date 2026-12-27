@@ -1,0 +1,31 @@
+{
+  "width": 16,
+  "height": 16,
+  "palette": {
+    ".": null,
+    "O": "#121212",
+    "K": "#2b2b2b",
+    "D": "#424242",
+    "M": "#616161",
+    "L": "#858585",
+    "W": "#acacac"
+  },
+  "grid": [
+    "................",
+    "................",
+    "...OOOOOOOOOO...",
+    "..ODMLWWWWLMDO..",
+    "..OMKDMMMMDKMO..",
+    "..OKDMLWWLMDKO..",
+    "..OMKDWOOWDKMO..",
+    "..ODMLO..OLMDO..",
+    "..OKDMO..OMDKO..",
+    "..OMWKO..OKWMO..",
+    "..ODLMO..OMLDO..",
+    "..OKMDO..ODMKO..",
+    "..OMDMO..OMDMO..",
+    "..OKDKO..OKDKO..",
+    "..OOOOO..OOOOO..",
+    "................"
+  ]
+}

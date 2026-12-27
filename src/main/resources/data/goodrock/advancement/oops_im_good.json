@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "goodrock:goodrock"
+    },
+    "title": {
+      "translate": "advancement.goodrock.oops_im_good.title"
+    },
+    "description": {
+      "translate": "advancement.goodrock.oops_im_good.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "fell_through_goodrock": {
+      "conditions": {},
+      "trigger": "goodrock:fell_through_goodrock"
+    }
+  },
+  "requirements": [
+    [
+      "fell_through_goodrock"
+    ]
+  ]
+}

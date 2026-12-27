@@ -1,0 +1,132 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+def javaVersion = project.java_version.toInteger()
+def enableJade = project.enable_jade.toBoolean()
+def enableWthit = project.enable_wthit.toBoolean()
+
+repositories {
+	maven {
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
+		content {
+			includeGroup "maven.modrinth"
+		}
+	}
+	maven {
+		name = "Bai"
+		url = "https://maven2.bai.lol"
+		content {
+			includeGroup "lol.bai"
+			includeGroup "mcp.mobius.waila"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	// Optional HUD mod compat (toggled via gradle.properties for clean MC upgrades)
+	if (enableJade) {
+		modCompileOnly "maven.modrinth:jade:${project.jade_version}"
+	}
+	if (enableWthit) {
+		modCompileOnly "mcp.mobius.waila:wthit-api:fabric-${project.wthit_version}"
+	}
+
+	testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+sourceSets {
+	main {
+		java {
+			if (!enableJade) {
+				exclude 'com/goodrock/compat/jade/**'
+			}
+			if (!enableWthit) {
+				exclude 'com/goodrock/compat/wthit/**'
+			}
+		}
+	}
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_version_range", project.minecraft_version_range
+	inputs.property "loader_version_range", project.loader_version_range
+	inputs.property "java_version", project.java_version
+	inputs.property "fabric_api_version_range", project.fabric_api_version_range
+	inputs.property "enable_jade", project.enable_jade
+	inputs.property "enable_wthit", project.enable_wthit
+
+	if (!enableJade) {
+		exclude "goodrock.jade.mixins.json"
+	}
+	if (!enableWthit) {
+		exclude "waila_plugins.json"
+		exclude "goodrock.wthit.mixins.json"
+	}
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version,
+				"minecraft_version_range": project.minecraft_version_range,
+				"loader_version_range": project.loader_version_range,
+				"java_version": project.java_version,
+				"fabric_api_version_range": project.fabric_api_version_range
+	}
+
+	doLast {
+		if (!enableJade || !enableWthit) {
+			def modJsonFile = file("${destinationDir}/fabric.mod.json")
+			def parsed = new groovy.json.JsonSlurper().parse(modJsonFile)
+			if (!enableJade && parsed.entrypoints instanceof Map) {
+				parsed.entrypoints.jade = []
+			}
+			if (!enableJade && parsed.mixins instanceof List) {
+				parsed.mixins.removeAll { it instanceof Map && it.config == "goodrock.jade.mixins.json" }
+			}
+			if (!enableWthit && parsed.mixins instanceof List) {
+				parsed.mixins.removeAll { it instanceof Map && it.config == "goodrock.wthit.mixins.json" }
+			}
+			modJsonFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(parsed)), "UTF-8")
+		}
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaVersion
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	withSourcesJar()
+
+	def targetJava = JavaVersion.toVersion(javaVersion)
+	sourceCompatibility = targetJava
+	targetCompatibility = targetJava
+}
+
+test {
+	useJUnitPlatform()
+}
+
+jar {
+	inputs.property "archivesName", project.base.archivesName
+
+	from("LICENSE") {
+		rename { "${it}_${inputs.properties.archivesName}" }
+	}
+}

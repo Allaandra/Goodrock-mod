@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "broke_goodrock": {
+      "conditions": {},
+      "trigger": "goodrock:broke_goodrock"
+    },
+    "has_the_recipe_dye": {
+      "conditions": {
+        "recipe": "goodrock:goodrock_from_black_dye"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_the_recipe_coal": {
+      "conditions": {
+        "recipe": "goodrock:goodrock_from_coal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe_dye",
+      "has_the_recipe_coal",
+      "broke_goodrock"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "goodrock:goodrock_from_black_dye",
+      "goodrock:goodrock_from_coal"
+    ]
+  }
+}
