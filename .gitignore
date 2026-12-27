@@ -12,6 +12,7 @@ out/
 
 # Fabric / Minecraft run directory
 run/
+logs/
 *.log
 hs_err_pid*.log
 replay_*.log
