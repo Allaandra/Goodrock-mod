@@ -1,10 +1,12 @@
 # GoodRock
 
-![Fabric](https://img.shields.io/badge/Loader-Fabric-dbd0b4?style=for-the-badge)
-![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%201.21.4%20%7C%201.21.11%20%7C%2026.3-62b47a?style=for-the-badge)
-![Environment](https://img.shields.io/badge/Environment-Client%20%26%20Server-4c8bf5?style=for-the-badge)
-![Compat](https://img.shields.io/badge/Compat-Jade%20%26%20WTHIT-f59e0b?style=for-the-badge)
-![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20RU%20%7C%20UK-8b5cf6?style=for-the-badge)
+[![Fabric](https://img.shields.io/badge/Loader-Fabric-dbd0b4?style=for-the-badge)](https://fabricmc.net/)
+[![Fabric API](https://img.shields.io/badge/Requires-Fabric%20API-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/fabric-api)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%201.21.4%20%7C%201.21.11%20%7C%2026.3-62b47a?style=for-the-badge)](https://github.com/Allaandra/Goodrock-mod/branches)
+[![Environment](https://img.shields.io/badge/Environment-Client%20%26%20Server-4c8bf5?style=for-the-badge)](#підтримувані-версії-та-гілки)
+[![Jade](https://img.shields.io/badge/Compat-Jade-f59e0b?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/jade)
+[![WTHIT](https://img.shields.io/badge/Compat-WTHIT-f59e0b?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/wthit)
+[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20RU%20%7C%20UK-8b5cf6?style=for-the-badge)](https://github.com/Allaandra/Goodrock-mod/tree/main/src/main/resources/assets/goodrock/lang)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
 [![Build & Test](https://img.shields.io/github/actions/workflow/status/Allaandra/Goodrock-mod/build.yml?branch=main&style=for-the-badge&label=Build)](https://github.com/Allaandra/Goodrock-mod/actions/workflows/build.yml)
 
