@@ -1,39 +1,39 @@
 package com.goodrock.item;
 
 import com.goodrock.GoodrockConstants;
-import net.minecraft.block.BlockState;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class GoodrockPickaxeItem extends Item {
-    public GoodrockPickaxeItem(Settings settings) {
-        super(settings
+    public GoodrockPickaxeItem(Properties properties) {
+        super(properties
                 .pickaxe(
                         GoodrockToolMaterial.INSTANCE,
                         GoodrockConstants.PICKAXE_ATTACK_DAMAGE,
                         GoodrockConstants.PICKAXE_ATTACK_SPEED
                 )
-                .maxDamage(GoodrockConstants.PICKAXE_DURABILITY));
+                .durability(GoodrockConstants.PICKAXE_DURABILITY));
     }
 
     @Override
-    public boolean isCorrectForDrops(ItemStack stack, BlockState state) {
-        return state.getBlock().getHardness() >= 0.0f;
+    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        return state.getBlock().defaultDestroyTime() >= 0.0f;
     }
 
     @Override
-    public float getMiningSpeed(ItemStack stack, BlockState state) {
-        return state.getBlock().getHardness() >= 0.0f ? GoodrockConstants.INSTANT_MINING_SPEED : 1.0f;
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return state.getBlock().defaultDestroyTime() >= 0.0f ? GoodrockConstants.INSTANT_MINING_SPEED : 1.0f;
     }
 
     @Override
-    public boolean postMine(ItemStack stack, World world, BlockState state, BlockPos pos, LivingEntity miner) {
-        if (!world.isClient() && state.getHardness(world, pos) >= 0.0f) {
-            stack.damage(1, miner, EquipmentSlot.MAINHAND);
+    public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
+        if (!level.isClientSide() && state.getDestroySpeed(level, pos) >= 0.0f) {
+            stack.hurtAndBreak(1, miner, EquipmentSlot.MAINHAND);
         }
         return true;
     }

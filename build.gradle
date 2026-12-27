@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -34,16 +34,15 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	// Optional HUD mod compat (toggled via gradle.properties for clean MC upgrades)
 	if (enableJade) {
-		modCompileOnly "maven.modrinth:jade:${project.jade_version}"
+		compileOnly "maven.modrinth:jade:${project.jade_version}"
 	}
 	if (enableWthit) {
-		modCompileOnly "mcp.mobius.waila:wthit-api:fabric-${project.wthit_version}"
+		compileOnly "mcp.mobius.waila:wthit-api:fabric-${project.wthit_version}"
 	}
 
 	testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"

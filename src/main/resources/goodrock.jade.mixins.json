@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.goodrock.compat.jade.mixin",
   "plugin": "com.goodrock.compat.jade.JadeMixinPlugin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "client": [
     "JadeBreakingProgressMixin"
   ],

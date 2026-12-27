@@ -13,20 +13,22 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.BlocksAttacksComponent;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.damage.DamageTypes;
-import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.projectile.PersistentProjectileEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.tag.DamageTypeTags;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlocksAttacks;
+import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,7 +48,7 @@ public class GoodrockMod implements ModInitializer {
     };
 
     public static Identifier id(String path) {
-        return Identifier.of(MOD_ID, path);
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     @Override
@@ -58,27 +60,27 @@ public class GoodrockMod implements ModInitializer {
         ModCriteria.register();
         ModWorldGen.register();
 
-        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-            if (!world.isClient() && state.isOf(ModBlocks.GOODROCK) && player instanceof ServerPlayerEntity serverPlayer) {
+        PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
+            if (!level.isClientSide() && state.is(ModBlocks.GOODROCK) && player instanceof ServerPlayer serverPlayer) {
                 ModCriteria.BROKE_GOODROCK.trigger(serverPlayer);
                 VOID_TRACKER.recordBreak(
-                        serverPlayer.getUuid(),
-                        world.getRegistryKey().getValue().toString(),
-                        world.getTime()
+                        serverPlayer.getUUID(),
+                        level.dimension().identifier().toString(),
+                        level.getGameTime()
                 );
             }
         });
 
-        ServerTickEvents.END_WORLD_TICK.register(world -> {
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
             if (VOID_TRACKER.isEmpty()) {
                 return;
             }
-            String dimensionId = world.getRegistryKey().getValue().toString();
-            long worldTick = world.getTime();
-            int bottomY = world.getBottomY();
-            for (ServerPlayerEntity player : world.getPlayers()) {
+            String dimensionId = level.dimension().identifier().toString();
+            long worldTick = level.getGameTime();
+            int bottomY = level.getMinY();
+            for (ServerPlayer player : level.players()) {
                 if (VOID_TRACKER.checkVoidFall(
-                        player.getUuid(),
+                        player.getUUID(),
                         dimensionId,
                         worldTick,
                         player.getY(),
@@ -93,8 +95,8 @@ public class GoodrockMod implements ModInitializer {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register(GoodrockMod::handleArmorDamageAnnihilation);
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            VOID_TRACKER.clear(handler.player.getUuid());
-            ARMOR_GUARD.clear(handler.player.getUuid());
+            VOID_TRACKER.clear(handler.player.getUUID());
+            ARMOR_GUARD.clear(handler.player.getUUID());
         });
 
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
@@ -104,22 +106,22 @@ public class GoodrockMod implements ModInitializer {
     }
 
     private static boolean handleArmorDamageAnnihilation(LivingEntity entity, DamageSource source, float amount) {
-        if (entity.getEntityWorld().isClient() || amount <= 0.0f || source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (entity.level().isClientSide() || amount <= 0.0f || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return true;
         }
         if (isBlockedByActiveShield(entity, source, amount)) {
             return true;
         }
 
-        long worldTick = entity.getEntityWorld().getTime();
-        if (!source.isIn(DamageTypeTags.BYPASSES_COOLDOWN) && ARMOR_GUARD.isInGraceWindow(entity.getUuid(), worldTick)) {
+        long worldTick = entity.level().getGameTime();
+        if (!source.is(DamageTypeTags.BYPASSES_COOLDOWN) && ARMOR_GUARD.isInGraceWindow(entity.getUUID(), worldTick)) {
             clearHazardEffects(entity, source);
             return false;
         }
 
         List<EquipmentSlot> equipped = new ArrayList<>(ARMOR_SLOTS.length);
         for (EquipmentSlot slot : ARMOR_SLOTS) {
-            if (entity.getEquippedStack(slot).getItem() instanceof GoodrockArmorItem) {
+            if (entity.getItemBySlot(slot).getItem() instanceof GoodrockArmorItem) {
                 equipped.add(slot);
             }
         }
@@ -128,16 +130,16 @@ public class GoodrockMod implements ModInitializer {
         }
 
         EquipmentSlot chosenSlot = equipped.get(entity.getRandom().nextInt(equipped.size()));
-        entity.getEquippedStack(chosenSlot).damage(1, entity, chosenSlot);
-        ARMOR_GUARD.activateGraceWindow(entity.getUuid(), worldTick);
+        entity.getItemBySlot(chosenSlot).hurtAndBreak(1, entity, chosenSlot);
+        ARMOR_GUARD.activateGraceWindow(entity.getUUID(), worldTick);
         clearHazardEffects(entity, source);
-        entity.getEntityWorld().playSound(
+        entity.level().playSound(
                 null,
                 entity.getX(),
                 entity.getY(),
                 entity.getZ(),
-                SoundEvents.ITEM_SHIELD_BLOCK,
-                entity.getSoundCategory(),
+                SoundEvents.SHIELD_BLOCK,
+                entity.getSoundSource(),
                 1.0f,
                 0.85f
         );
@@ -148,36 +150,36 @@ public class GoodrockMod implements ModInitializer {
         if (amount <= 0.0f) {
             return false;
         }
-        ItemStack blockingItem = entity.getBlockingItem();
+        ItemStack blockingItem = entity.getItemBlockingWith();
         if (blockingItem == null) {
             return false;
         }
-        BlocksAttacksComponent blocksAttacks = blockingItem.get(DataComponentTypes.BLOCKS_ATTACKS);
-        if (blocksAttacks == null || blocksAttacks.bypassedBy().map(source::isIn).orElse(false)) {
+        BlocksAttacks blocksAttacks = blockingItem.get(DataComponents.BLOCKS_ATTACKS);
+        if (blocksAttacks == null || blocksAttacks.bypassedBy().map(set -> set.contains(source.typeHolder())).orElse(false)) {
             return false;
         }
-        if (source.getSource() instanceof PersistentProjectileEntity projectile && projectile.getPierceLevel() > 0) {
+        if (source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() > 0) {
             return false;
         }
-        Vec3d sourcePos = source.getPosition();
+        Vec3 sourcePos = source.getSourcePosition();
         double angle;
         if (sourcePos != null) {
-            Vec3d look = entity.getRotationVector(0.0f, entity.getHeadYaw());
-            Vec3d diff = sourcePos.subtract(entity.getEntityPos());
-            Vec3d horizontal = new Vec3d(diff.x, 0.0, diff.z).normalize();
-            angle = Math.acos(Math.clamp(horizontal.dotProduct(look), -1.0, 1.0));
+            Vec3 look = Entity.calculateViewVector(0.0f, entity.getYHeadRot());
+            Vec3 diff = sourcePos.subtract(entity.position());
+            Vec3 horizontal = new Vec3(diff.x, 0.0, diff.z).normalize();
+            angle = Math.acos(Mth.clamp(horizontal.dot(look), -1.0, 1.0));
         } else {
             angle = Math.PI;
         }
-        return blocksAttacks.getDamageReductionAmount(source, amount, angle) >= amount;
+        return blocksAttacks.resolveBlockedDamage(source, amount, angle) >= amount;
     }
 
     private static void clearHazardEffects(LivingEntity entity, DamageSource source) {
-        if (source.isIn(DamageTypeTags.IS_FIRE)) {
-            entity.extinguish();
+        if (source.is(DamageTypeTags.IS_FIRE)) {
+            entity.clearFire();
         }
-        if (source.isOf(DamageTypes.MAGIC) && entity.hasStatusEffect(StatusEffects.POISON)) {
-            entity.removeStatusEffect(StatusEffects.POISON);
+        if (source.is(DamageTypes.MAGIC) && entity.hasEffect(MobEffects.POISON)) {
+            entity.removeEffect(MobEffects.POISON);
         }
     }
 }

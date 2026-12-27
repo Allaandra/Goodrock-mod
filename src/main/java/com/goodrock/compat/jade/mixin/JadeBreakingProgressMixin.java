@@ -1,49 +1,47 @@
 package com.goodrock.compat.jade.mixin;
 
 import com.goodrock.registry.ModBlocks;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import snownee.jade.api.Accessor;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.ui.BoxElement;
-import snownee.jade.api.ui.TooltipAnimation;
+import snownee.jade.api.ui.BoxProgress;
 
 @Pseudo
-@Mixin(targets = "snownee.jade.JadeClient", remap = false)
+@Mixin(targets = "snownee.jade.addon.vanilla.BreakingProgressProvider", remap = false)
 public abstract class JadeBreakingProgressMixin {
     @Shadow(remap = false)
-    private static float progressAlpha;
+    private float progressAlpha;
 
-    @Inject(method = "drawBreakingProgress", at = @At("HEAD"), cancellable = true, remap = false)
-    private static void goodrock$hideJadeBreakProgress(
+    @Inject(method = "getProgress", at = @At("HEAD"), cancellable = true, remap = false)
+    private void goodrock$hideJadeBreakProgress(
             BoxElement box,
-            TooltipAnimation animation,
-            DrawContext drawContext,
             Accessor<?> accessor,
-            CallbackInfo ci
+            float delta,
+            CallbackInfoReturnable<BoxProgress> cir
     ) {
         if (isTargetingGoodrock(accessor)) {
-            progressAlpha = 0.0f;
-            ci.cancel();
+            this.progressAlpha = 0.0f;
+            cir.setReturnValue(null);
         }
     }
 
     private static boolean isTargetingGoodrock(Accessor<?> accessor) {
         if (accessor instanceof BlockAccessor blockAccessor
                 && blockAccessor.getLevel() != null
-                && blockAccessor.getLevel().getBlockState(blockAccessor.getPosition()).isOf(ModBlocks.GOODROCK)) {
+                && blockAccessor.getLevel().getBlockState(blockAccessor.getPosition()).is(ModBlocks.GOODROCK)) {
             return true;
         }
-        MinecraftClient client = MinecraftClient.getInstance();
-        return client.world != null
-                && client.crosshairTarget instanceof BlockHitResult hit
-                && client.world.getBlockState(hit.getBlockPos()).isOf(ModBlocks.GOODROCK);
+        Minecraft client = Minecraft.getInstance();
+        return client.level != null
+                && client.hitResult instanceof BlockHitResult hit
+                && client.level.getBlockState(hit.getBlockPos()).is(ModBlocks.GOODROCK);
     }
 }

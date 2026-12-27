@@ -3,21 +3,21 @@ package com.goodrock.registry;
 import com.goodrock.GoodrockConstants;
 import com.goodrock.GoodrockMod;
 import com.goodrock.block.GoodrockBlock;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.MapColor;
-import net.minecraft.block.enums.NoteBlockInstrument;
-import net.minecraft.block.piston.PistonBehavior;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 import java.util.function.Function;
 
@@ -25,13 +25,13 @@ public final class ModBlocks {
     public static final Block GOODROCK = registerBlock(
             "goodrock",
             GoodrockBlock::new,
-            AbstractBlock.Settings.create()
-                    .mapColor(MapColor.STONE_GRAY)
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(GoodrockConstants.BLOCK_HARDNESS, GoodrockConstants.BLAST_RESISTANCE)
-                    .sounds(BlockSoundGroup.STONE)
-                    .allowsSpawning((state, world, pos, type) -> false)
-                    .pistonBehavior(PistonBehavior.BLOCK)
+                    .sound(SoundType.STONE)
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .pushReaction(PushReaction.IMMOVEABLE)
     );
 
     private ModBlocks() {
@@ -39,23 +39,23 @@ public final class ModBlocks {
 
     private static Block registerBlock(
             String name,
-            Function<AbstractBlock.Settings, Block> factory,
-            AbstractBlock.Settings settings
+            Function<BlockBehaviour.Properties, Block> factory,
+            BlockBehaviour.Properties properties
     ) {
         Identifier id = GoodrockMod.id(name);
-        RegistryKey<Block> blockKey = RegistryKey.of(RegistryKeys.BLOCK, id);
-        RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, id);
-        Block block = Registry.register(Registries.BLOCK, blockKey, factory.apply(settings.registryKey(blockKey)));
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(properties.setId(blockKey)));
         Registry.register(
-                Registries.ITEM,
+                BuiltInRegistries.ITEM,
                 itemKey,
-                new BlockItem(block, new Item.Settings().registryKey(itemKey).useBlockPrefixedTranslationKey())
+                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix())
         );
         return block;
     }
 
     public static void register() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)
-                .register(entries -> entries.add(GOODROCK));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
+                .register(output -> output.accept(GOODROCK));
     }
 }

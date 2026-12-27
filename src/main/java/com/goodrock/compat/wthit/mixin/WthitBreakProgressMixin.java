@@ -2,8 +2,8 @@ package com.goodrock.compat.wthit.mixin;
 
 import com.goodrock.registry.ModBlocks;
 import mcp.mobius.waila.api.IPluginConfig;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -34,10 +34,10 @@ public abstract class WthitBreakProgressMixin {
 
     @Inject(method = "onTick", at = @At("HEAD"), cancellable = true, remap = false)
     private void goodrock$hideWthitBreakProgress(IPluginConfig config, CallbackInfo ci) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.world != null
-                && client.crosshairTarget instanceof BlockHitResult hit
-                && client.world.getBlockState(hit.getBlockPos()).isOf(ModBlocks.GOODROCK)) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.level != null
+                && client.hitResult instanceof BlockHitResult hit
+                && client.level.getBlockState(hit.getBlockPos()).is(ModBlocks.GOODROCK)) {
             this.wasBreaking = false;
             this.targetProgress = 0.0f;
             this.lastProgress = 0.0f;

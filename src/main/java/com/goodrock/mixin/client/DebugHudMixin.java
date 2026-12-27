@@ -2,22 +2,22 @@ package com.goodrock.mixin.client;
 
 import com.goodrock.registry.ModBlocks;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.client.gui.hud.debug.LookingAtBlockDebugHudEntry;
+import net.minecraft.client.gui.components.debug.DebugEntryLookingAt;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(LookingAtBlockDebugHudEntry.class)
+@Mixin({DebugEntryLookingAt.BlockStateInfo.class, DebugEntryLookingAt.BlockTagInfo.class})
 public abstract class DebugHudMixin {
     @ModifyExpressionValue(
-            method = "render",
+            method = "getInstance(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/World;getBlockState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState;"
+                    target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"
             )
     )
     private BlockState goodrock$disguiseDebugTargetAsBedrock(BlockState original) {
-        return original.isOf(ModBlocks.GOODROCK) ? Blocks.BEDROCK.getDefaultState() : original;
+        return original.is(ModBlocks.GOODROCK) ? Blocks.BEDROCK.defaultBlockState() : original;
     }
 }

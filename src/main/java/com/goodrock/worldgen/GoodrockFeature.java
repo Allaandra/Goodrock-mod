@@ -3,54 +3,53 @@ package com.goodrock.worldgen;
 import com.goodrock.GoodrockConstants;
 import com.goodrock.config.GoodrockConfig;
 import com.goodrock.registry.ModBlocks;
-import com.mojang.serialization.Codec;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.StructureWorldAccess;
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.DefaultFeatureConfig;
-import net.minecraft.world.gen.feature.Feature;
-import net.minecraft.world.gen.feature.util.FeatureContext;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
-public class GoodrockFeature extends Feature<DefaultFeatureConfig> {
-    public GoodrockFeature(Codec<DefaultFeatureConfig> configCodec) {
-        super(configCodec);
+public class GoodrockFeature implements Feature {
+    public static final MapCodec<GoodrockFeature> CODEC = MapCodec.unit(GoodrockFeature::new);
+
+    @Override
+    public MapCodec<GoodrockFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
         double replaceChance = GoodrockConfig.get().replaceChance;
         if (replaceChance <= 0.0) {
             return false;
         }
 
-        StructureWorldAccess world = context.getWorld();
-        if (world.toServerWorld().getRegistryKey() != World.OVERWORLD) {
+        if (level.getLevel().dimension() != Level.OVERWORLD) {
             return false;
         }
 
-        BlockPos origin = context.getOrigin();
         int startX = (origin.getX() >> 4) << 4;
         int startZ = (origin.getZ() >> 4) << 4;
-        int minY = Math.max(world.getBottomY(), GoodrockConstants.MIN_BEDROCK_Y);
-        int maxY = Math.min(world.getTopYInclusive(), GoodrockConstants.MAX_BEDROCK_Y);
+        int minY = Math.max(level.getMinY(), GoodrockConstants.MIN_BEDROCK_Y);
+        int maxY = Math.min(level.getMaxY(), GoodrockConstants.MAX_BEDROCK_Y);
 
         if (minY > maxY) {
             return false;
         }
 
-        Random random = context.getRandom();
-        BlockPos.Mutable mutable = new BlockPos.Mutable();
+        BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
         boolean replacedAny = false;
 
         for (int y = minY; y <= maxY; y++) {
             for (int dx = 0; dx < 16; dx++) {
                 for (int dz = 0; dz < 16; dz++) {
                     mutable.set(startX + dx, y, startZ + dz);
-                    if (world.getBlockState(mutable).isOf(Blocks.BEDROCK) && random.nextDouble() < replaceChance) {
-                        world.setBlockState(mutable, ModBlocks.GOODROCK.getDefaultState(), Block.NOTIFY_LISTENERS);
+                    if (level.getBlockState(mutable).is(Blocks.BEDROCK) && random.nextDouble() < replaceChance) {
+                        level.setBlock(mutable, ModBlocks.GOODROCK.defaultBlockState(), Block.UPDATE_CLIENTS);
                         replacedAny = true;
                     }
                 }

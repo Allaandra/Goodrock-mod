@@ -2,7 +2,6 @@
   "parent": "minecraft:story/root",
   "display": {
     "icon": {
-      "count": 1,
       "id": "goodrock:goodrock"
     },
     "title": {

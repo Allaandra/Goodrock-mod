@@ -1,7 +1,7 @@
 package com.goodrock.compat.jade;
 
 import com.goodrock.registry.ModBlocks;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.Blocks;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -13,10 +13,10 @@ public class GoodrockJadePlugin implements IWailaPlugin {
     public void registerClient(IWailaClientRegistration registration) {
         registration.addRayTraceCallback((hitResult, accessor, originalAccessor) -> {
             if (accessor instanceof BlockAccessor blockAccessor
-                    && blockAccessor.getBlockState().isOf(ModBlocks.GOODROCK)) {
+                    && blockAccessor.getBlockState().is(ModBlocks.GOODROCK)) {
                 return registration.blockAccessor()
                         .from(blockAccessor)
-                        .blockState(Blocks.BEDROCK.getDefaultState())
+                        .blockState(Blocks.BEDROCK.defaultBlockState())
                         .build();
             }
             return accessor;

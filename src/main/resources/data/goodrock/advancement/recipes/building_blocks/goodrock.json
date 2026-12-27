@@ -7,13 +7,13 @@
     },
     "has_the_recipe_dye": {
       "conditions": {
-        "recipe": "goodrock:goodrock_from_black_dye"
+        "recipes": "goodrock:goodrock_from_black_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
     "has_the_recipe_coal": {
       "conditions": {
-        "recipe": "goodrock:goodrock_from_coal"
+        "recipes": "goodrock:goodrock_from_coal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

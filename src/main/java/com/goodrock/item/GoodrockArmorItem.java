@@ -2,13 +2,13 @@ package com.goodrock.item;
 
 import com.goodrock.GoodrockConstants;
 import com.goodrock.registry.ModArmorMaterials;
-import net.minecraft.item.Item;
-import net.minecraft.item.equipment.EquipmentType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorType;
 
 public class GoodrockArmorItem extends Item {
-    public GoodrockArmorItem(EquipmentType type, Settings settings) {
-        super(settings
-                .armor(ModArmorMaterials.GOODROCK, type)
-                .maxDamage(GoodrockConstants.ARMOR_DURABILITY));
+    public GoodrockArmorItem(ArmorType type, Properties properties) {
+        super(properties
+                .humanoidArmor(ModArmorMaterials.GOODROCK, type)
+                .durability(GoodrockConstants.ARMOR_DURABILITY));
     }
 }
