@@ -4,17 +4,17 @@ import com.goodrock.registry.ModBlocks;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
-import net.minecraft.client.gui.hud.DebugHud;
+import net.minecraft.client.gui.hud.debug.LookingAtBlockDebugHudEntry;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(DebugHud.class)
+@Mixin(LookingAtBlockDebugHudEntry.class)
 public abstract class DebugHudMixin {
     @ModifyExpressionValue(
-            method = "getRightText",
+            method = "render",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/world/ClientWorld;getBlockState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState;"
+                    target = "Lnet/minecraft/world/World;getBlockState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState;"
             )
     )
     private BlockState goodrock$disguiseDebugTargetAsBedrock(BlockState original) {

@@ -39,7 +39,6 @@ public final class ModItems {
             Item.Settings settings
     ) {
         RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, GoodrockMod.id(name));
-        // 1.21.5+: configure pickaxe via Item.Settings#pickaxe(...)
         return Registry.register(Registries.ITEM, itemKey, factory.apply(settings.registryKey(itemKey)));
     }
 

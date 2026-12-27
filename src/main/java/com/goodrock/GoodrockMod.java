@@ -13,15 +13,20 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.BlocksAttacksComponent;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.projectile.PersistentProjectileEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -99,14 +104,14 @@ public class GoodrockMod implements ModInitializer {
     }
 
     private static boolean handleArmorDamageAnnihilation(LivingEntity entity, DamageSource source, float amount) {
-        if (entity.getWorld().isClient() || amount <= 0.0f || source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (entity.getEntityWorld().isClient() || amount <= 0.0f || source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return true;
         }
-        if (entity.blockedByShield(source)) {
+        if (isBlockedByActiveShield(entity, source, amount)) {
             return true;
         }
 
-        long worldTick = entity.getWorld().getTime();
+        long worldTick = entity.getEntityWorld().getTime();
         if (!source.isIn(DamageTypeTags.BYPASSES_COOLDOWN) && ARMOR_GUARD.isInGraceWindow(entity.getUuid(), worldTick)) {
             clearHazardEffects(entity, source);
             return false;
@@ -126,7 +131,7 @@ public class GoodrockMod implements ModInitializer {
         entity.getEquippedStack(chosenSlot).damage(1, entity, chosenSlot);
         ARMOR_GUARD.activateGraceWindow(entity.getUuid(), worldTick);
         clearHazardEffects(entity, source);
-        entity.getWorld().playSound(
+        entity.getEntityWorld().playSound(
                 null,
                 entity.getX(),
                 entity.getY(),
@@ -137,6 +142,34 @@ public class GoodrockMod implements ModInitializer {
                 0.85f
         );
         return false;
+    }
+
+    private static boolean isBlockedByActiveShield(LivingEntity entity, DamageSource source, float amount) {
+        if (amount <= 0.0f) {
+            return false;
+        }
+        ItemStack blockingItem = entity.getBlockingItem();
+        if (blockingItem == null) {
+            return false;
+        }
+        BlocksAttacksComponent blocksAttacks = blockingItem.get(DataComponentTypes.BLOCKS_ATTACKS);
+        if (blocksAttacks == null || blocksAttacks.bypassedBy().map(source::isIn).orElse(false)) {
+            return false;
+        }
+        if (source.getSource() instanceof PersistentProjectileEntity projectile && projectile.getPierceLevel() > 0) {
+            return false;
+        }
+        Vec3d sourcePos = source.getPosition();
+        double angle;
+        if (sourcePos != null) {
+            Vec3d look = entity.getRotationVector(0.0f, entity.getHeadYaw());
+            Vec3d diff = sourcePos.subtract(entity.getEntityPos());
+            Vec3d horizontal = new Vec3d(diff.x, 0.0, diff.z).normalize();
+            angle = Math.acos(Math.clamp(horizontal.dotProduct(look), -1.0, 1.0));
+        } else {
+            angle = Math.PI;
+        }
+        return blocksAttacks.getDamageReductionAmount(source, amount, angle) >= amount;
     }
 
     private static void clearHazardEffects(LivingEntity entity, DamageSource source) {

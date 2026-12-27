@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import snownee.jade.api.Accessor;
 import snownee.jade.api.BlockAccessor;
-import snownee.jade.api.ui.IBoxElement;
-import snownee.jade.api.ui.TooltipRect;
+import snownee.jade.api.ui.BoxElement;
+import snownee.jade.api.ui.TooltipAnimation;
 
 @Pseudo
 @Mixin(targets = "snownee.jade.JadeClient", remap = false)
@@ -23,8 +23,8 @@ public abstract class JadeBreakingProgressMixin {
 
     @Inject(method = "drawBreakingProgress", at = @At("HEAD"), cancellable = true, remap = false)
     private static void goodrock$hideJadeBreakProgress(
-            IBoxElement box,
-            TooltipRect rect,
+            BoxElement box,
+            TooltipAnimation animation,
             DrawContext drawContext,
             Accessor<?> accessor,
             CallbackInfo ci

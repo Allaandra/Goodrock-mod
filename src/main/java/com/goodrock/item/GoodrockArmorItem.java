@@ -7,7 +7,8 @@ import net.minecraft.item.equipment.EquipmentType;
 
 public class GoodrockArmorItem extends Item {
     public GoodrockArmorItem(EquipmentType type, Settings settings) {
-        super(ModArmorMaterials.GOODROCK.applySettings(settings, type)
+        super(settings
+                .armor(ModArmorMaterials.GOODROCK, type)
                 .maxDamage(GoodrockConstants.ARMOR_DURABILITY));
     }
 }
