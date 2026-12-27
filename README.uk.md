@@ -1,14 +1,20 @@
+<p align="center">
+  <img src="./src/main/resources/assets/goodrock/icon.png" alt="GoodRock" width="128" height="128" />
+</p>
+
 # GoodRock
 
-[![Fabric](https://img.shields.io/badge/Loader-Fabric-dbd0b4?style=for-the-badge)](https://fabricmc.net/)
-[![Fabric API](https://img.shields.io/badge/Requires-Fabric%20API-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/fabric-api)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%201.21.4%20%7C%201.21.11%20%7C%2026.3-62b47a?style=for-the-badge)](https://github.com/Allaandra/Goodrock-mod/branches)
-[![Environment](https://img.shields.io/badge/Environment-Client%20%26%20Server-4c8bf5?style=for-the-badge)](#підтримувані-версії-та-гілки)
-[![Jade](https://img.shields.io/badge/Compat-Jade-f59e0b?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/jade)
-[![WTHIT](https://img.shields.io/badge/Compat-WTHIT-f59e0b?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/wthit)
-[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20RU%20%7C%20UK-8b5cf6?style=for-the-badge)](https://github.com/Allaandra/Goodrock-mod/tree/main/src/main/resources/assets/goodrock/lang)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
-[![Build & Test](https://img.shields.io/github/actions/workflow/status/Allaandra/Goodrock-mod/build.yml?branch=main&style=for-the-badge&label=Build)](https://github.com/Allaandra/Goodrock-mod/actions/workflows/build.yml)
+_Створено, щоб пранканути друзів і просто заради фану_
+
+[![Fabric](https://badgen.net/badge/Loader/Fabric/dbd0b4)](https://fabricmc.net/)
+[![Fabric API](https://badgen.net/badge/Requires/Fabric%20API/1bd96a)](https://modrinth.com/mod/fabric-api)
+[![Minecraft](https://badgen.net/badge/Minecraft/1.21.1%20%7C%201.21.4%20%7C%201.21.11%20%7C%2026.3/62b47a)](https://github.com/Allaandra/Goodrock-mod/branches)
+[![Environment](https://badgen.net/badge/Environment/Client%20%26%20Server/4c8bf5)](#підтримувані-версії-та-гілки)
+[![Jade](https://badgen.net/badge/Compat/Jade/f59e0b)](https://modrinth.com/mod/jade)
+[![WTHIT](https://badgen.net/badge/Compat/WTHIT/f59e0b)](https://modrinth.com/mod/wthit)
+[![Languages](https://badgen.net/badge/Languages/EN%20%7C%20RU%20%7C%20UK/8b5cf6)](https://github.com/Allaandra/Goodrock-mod/tree/main/src/main/resources/assets/goodrock/lang)
+[![License: MIT](https://badgen.net/badge/License/MIT/blue)](./LICENSE)
+[![Build & Test](https://github.com/Allaandra/Goodrock-mod/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Allaandra/Goodrock-mod/actions/workflows/build.yml)
 
 [English](./README.md) | [Русский](./README.ru.md) | **Українська**
 
@@ -109,3 +115,4 @@ git checkout mc/26.3   # або mc/1.21.11, mc/1.21.4, mc/1.21.1
 ## Ліцензія
 
 Проєкт розповсюджується за ліцензією **MIT** — докладніше у файлі [LICENSE](./LICENSE).
+
