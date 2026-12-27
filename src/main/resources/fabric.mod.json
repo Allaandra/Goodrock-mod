@@ -3,10 +3,15 @@
   "id": "goodrock",
   "version": "${version}",
   "name": "GoodRock",
-  "description": "Adds Goodrock, a disguised stone-speed bedrock lookalike and a 1-durability instant pickaxe.",
+  "description": "Adds Goodrock — a disguised stone-speed Bedrock lookalike — plus a 1-durability instant pickaxe, 1-hit damage-nullifying armor, and a hidden void advancement.",
   "authors": [
-    "GoodRock"
+    "Allaandra"
   ],
+  "contact": {
+    "homepage": "https://github.com/Allaandra/Goodrock-mod",
+    "sources": "https://github.com/Allaandra/Goodrock-mod",
+    "issues": "https://github.com/Allaandra/Goodrock-mod/issues"
+  },
   "license": "MIT",
   "icon": "assets/goodrock/icon.png",
   "environment": "*",
