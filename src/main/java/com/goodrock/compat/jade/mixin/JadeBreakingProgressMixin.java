@@ -2,34 +2,36 @@ package com.goodrock.compat.jade.mixin;
 
 import com.goodrock.registry.ModBlocks;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.hit.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import snownee.jade.api.Accessor;
 import snownee.jade.api.BlockAccessor;
-import snownee.jade.api.ui.BoxProgress;
 import snownee.jade.api.ui.IBoxElement;
+import snownee.jade.api.ui.TooltipRect;
 
 @Pseudo
-@Mixin(targets = "snownee.jade.addon.vanilla.BreakingProgressProvider", remap = false)
+@Mixin(targets = "snownee.jade.JadeClient", remap = false)
 public abstract class JadeBreakingProgressMixin {
     @Shadow(remap = false)
-    private float progressAlpha;
+    private static float progressAlpha;
 
-    @Inject(method = "getProgress", at = @At("HEAD"), cancellable = true, remap = false)
-    private void goodrock$hideJadeBreakProgress(
+    @Inject(method = "drawBreakingProgress", at = @At("HEAD"), cancellable = true, remap = false)
+    private static void goodrock$hideJadeBreakProgress(
             IBoxElement box,
+            TooltipRect rect,
+            DrawContext drawContext,
             Accessor<?> accessor,
-            float partialTicks,
-            CallbackInfoReturnable<BoxProgress> cir
+            CallbackInfo ci
     ) {
         if (isTargetingGoodrock(accessor)) {
-            this.progressAlpha = 0.0f;
-            cir.setReturnValue(null);
+            progressAlpha = 0.0f;
+            ci.cancel();
         }
     }
 

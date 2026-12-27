@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "goodrock:goodrock"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "goodrock:goodrock"
+      }
+    ]
+  }
+}

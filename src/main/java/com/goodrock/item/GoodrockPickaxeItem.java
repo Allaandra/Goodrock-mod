@@ -11,7 +11,12 @@ import net.minecraft.world.World;
 
 public class GoodrockPickaxeItem extends PickaxeItem {
     public GoodrockPickaxeItem(Settings settings) {
-        super(GoodrockToolMaterial.INSTANCE, settings);
+        super(
+                GoodrockToolMaterial.INSTANCE,
+                GoodrockConstants.PICKAXE_ATTACK_DAMAGE,
+                GoodrockConstants.PICKAXE_ATTACK_SPEED,
+                settings
+        );
     }
 
     @Override

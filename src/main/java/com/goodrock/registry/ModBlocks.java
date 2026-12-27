@@ -45,9 +45,12 @@ public final class ModBlocks {
         Identifier id = GoodrockMod.id(name);
         RegistryKey<Block> blockKey = RegistryKey.of(RegistryKeys.BLOCK, id);
         RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, id);
-        // 1.21.2+: attach settings.registryKey(blockKey) and new Item.Settings().registryKey(itemKey).useBlockPrefixedTranslationKey()
-        Block block = Registry.register(Registries.BLOCK, blockKey, factory.apply(settings));
-        Registry.register(Registries.ITEM, itemKey, new BlockItem(block, new Item.Settings()));
+        Block block = Registry.register(Registries.BLOCK, blockKey, factory.apply(settings.registryKey(blockKey)));
+        Registry.register(
+                Registries.ITEM,
+                itemKey,
+                new BlockItem(block, new Item.Settings().registryKey(itemKey).useBlockPrefixedTranslationKey())
+        );
         return block;
     }
 

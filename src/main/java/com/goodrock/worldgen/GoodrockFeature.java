@@ -35,7 +35,7 @@ public class GoodrockFeature extends Feature<DefaultFeatureConfig> {
         int startX = (origin.getX() >> 4) << 4;
         int startZ = (origin.getZ() >> 4) << 4;
         int minY = Math.max(world.getBottomY(), GoodrockConstants.MIN_BEDROCK_Y);
-        int maxY = Math.min(world.getTopY() - 1, GoodrockConstants.MAX_BEDROCK_Y);
+        int maxY = Math.min(world.getTopYInclusive(), GoodrockConstants.MAX_BEDROCK_Y);
 
         if (minY > maxY) {
             return false;

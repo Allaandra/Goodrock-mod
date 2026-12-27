@@ -4,22 +4,12 @@
   "group": "goodrock",
   "key": {
     "S": [
-      {
-        "item": "minecraft:stone"
-      },
-      {
-        "item": "minecraft:cobblestone"
-      },
-      {
-        "item": "minecraft:deepslate"
-      },
-      {
-        "item": "minecraft:cobbled_deepslate"
-      }
+      "minecraft:stone",
+      "minecraft:cobblestone",
+      "minecraft:deepslate",
+      "minecraft:cobbled_deepslate"
     ],
-    "D": {
-      "item": "minecraft:black_dye"
-    }
+    "D": "minecraft:black_dye"
   },
   "pattern": [
     "SSS",

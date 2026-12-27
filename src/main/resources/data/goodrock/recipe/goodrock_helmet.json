@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "G": {
-      "item": "goodrock:goodrock"
-    }
+    "G": "goodrock:goodrock"
   },
   "pattern": [
     "GGG",
